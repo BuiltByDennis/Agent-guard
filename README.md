@@ -1,7 +1,7 @@
 # 🛡️ Vigilance Operations: AI Agent Guardrail Proxy
 
 <div align="center">
-  <p><strong>Enterprise-grade observability, governance, and security proxy for autonomous AI agents.</strong></p>
+  <p><strong>A guardrail proxy for autonomous AI agents — budgets, a PII firewall, and a kill switch between agents and LLM providers.</strong></p>
   <img src="https://img.shields.io/badge/Python-3.11-blue?logo=python" alt="Python" />
   <img src="https://img.shields.io/badge/FastAPI-0.104-00a393?logo=fastapi" alt="FastAPI" />
   <img src="https://img.shields.io/badge/Next.js-14-black?logo=next.js" alt="Next.js" />
@@ -12,6 +12,15 @@
 <br />
 
 Vigilance Operations sits securely between your autonomous agents and upstream LLM providers (e.g., OpenAI). It intercepts every interaction to enforce strict budgets, prevent data leakage, provide real-time telemetry, and offer instant "kill switch" capabilities to halt runaway agents before they accrue massive API bills.
+
+## Status
+
+Honest status, October 2026: **not production-ready.** A full production audit rated it ~35/100 — the architecture is sound, but verification and finishing work remain.
+
+- **Phase 0 done** (v1.0.4): audit fixes and hardening
+- **Phase 1 done** (v1.0.5): one true schema, tenant isolation with row-level security, `/health` liveness and `/ready` deep checks, CI
+- **Deployment pending:** the backend refuses to boot without a real `JWT_SECRET_KEY` plus other env vars — see the Environment Variables table below
+- **Phase 2 next:** the remaining audit findings, then a real deploy
 
 ### How it Works
 
@@ -69,8 +78,8 @@ This project is built for immense horizontal scale and high availability, split 
 
 ### Clone the Repository
 ```bash
-git clone https://github.com/your-org/AgentAdmin.git
-cd AgentAdmin
+git clone https://github.com/BuiltByDennis/Agent-guard.git
+cd Agent-guard
 ```
 
 ### Prerequisites
